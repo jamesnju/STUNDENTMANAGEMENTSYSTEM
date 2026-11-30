@@ -60,7 +60,7 @@ const NAVIGATION: Record<Role, NavSection[]> = {
     {
       label: "Management",
       items: [
-          { href: "/admin/users", label: "Users", icon: "Users" },
+    { href: "/admin/users", label: "Users", icon: "Users" },
   { href: "/admin/users/archived", label: "Archived Users", icon: "Archive" },
   { href: "/admin/departments", label: "Departments", icon: "Building2" },
   { href: "/admin/academic/terms", label: "Academic Terms", icon: "Calendar" },
@@ -69,6 +69,7 @@ const NAVIGATION: Record<Role, NavSection[]> = {
   { href: "/admin/academic/class-subjects", label: "Teacher Assignments", icon: "Link2" },
   { href: "/admin/academic/enrollments", label: "Enrollments", icon: "UserPlus" },
   { href: "/admin/academic/rooms", label: "Rooms", icon: "DoorOpen" },
+  { href: "/admin/academic/content", label: "Academic Content", icon: "LayoutList" }, // NEW
   { href: "/admin/notifications", label: "Notifications", icon: "Bell" },
   { href: "/admin/settings", label: "Settings", icon: "Settings" },
   { href: "/admin/jobs", label: "Jobs", icon: "Terminal" },
@@ -117,12 +118,15 @@ const NAVIGATION: Record<Role, NavSection[]> = {
     {
       label: "Learning",
       items: [
-          { href: "/student", label: "Overview", icon: "LayoutDashboard" },
+  { href: "/student", label: "Overview", icon: "LayoutDashboard" },
   { href: "/student/notes", label: "Notes", icon: "FileText" },
   { href: "/student/assignments", label: "Assignments", icon: "ClipboardList" },
   { href: "/student/inbox", label: "Inbox", icon: "Bell" },
   { href: "/student/profile", label: "My Profile", icon: "User" },
   { href: "/student/classes", label: "My Classes", icon: "BookOpen" },
+  
+  { href: "/student/timetable", label: "Timetable", icon: "Calendar" },    // NEW
+  { href: "/student/classmates", label: "Classmates", icon: "Users" },  
   { href: "/student/grades", label: "Grades", icon: "GraduationCap" },
   { href: "/student/attendance", label: "Attendance", icon: "CalendarCheck" },
         // { href: "/student/dashboard", label: "Overview", icon: "LayoutDashboard" },

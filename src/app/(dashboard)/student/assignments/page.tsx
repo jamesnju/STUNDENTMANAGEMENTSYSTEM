@@ -10,7 +10,9 @@ import { Loader2, ClipboardList, Eye } from "lucide-react";
 export default function StudentAssignmentsPage() {
   const { data, isLoading } = useAssignments({ limit: 50 });
 
-  if (isLoading) return <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[var(--brand)]" /></div>;
+  if (isLoading) {
+    return <div className="flex justify-center p-12"><Loader2 className="h-6 w-6 animate-spin text-[var(--brand)]" /></div>;
+  }
 
   const statusBadge = (asg: any) => {
     if (asg.status === "CLOSED") return <Badge>Closed</Badge>;
@@ -19,17 +21,19 @@ export default function StudentAssignmentsPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-[var(--fg-base)]">
           <ClipboardList className="h-6 w-6 text-[var(--brand)]" /> My Assignments
         </h1>
-        <p className="text-sm text-[var(--fg-muted)]">View and submit your work.</p>
+        <p className="mt-1 text-sm text-[var(--fg-muted)]">View and submit your work.</p>
       </div>
 
-      {data?.data?.length === 0 ? (
-        <div className="text-center p-12 border border-dashed border-[var(--border-color)] rounded-xl text-[var(--fg-muted)]">
-          No assignments have been assigned to your class yet.
+      {!data?.data?.length ? (
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-color)] p-16 text-center">
+          <ClipboardList className="mb-3 h-10 w-10 text-[var(--fg-muted)]" />
+          <p className="font-medium text-[var(--fg-base)]">No assignments</p>
+          <p className="mt-1 text-sm text-[var(--fg-muted)]">Assignments for your class will appear here.</p>
         </div>
       ) : (
         <Table>
@@ -43,15 +47,19 @@ export default function StudentAssignmentsPage() {
             </TR>
           </THead>
           <TBody>
-            {data?.data.map((asg: any) => (
+            {data.data.map((asg: any) => (
               <TR key={asg.id}>
                 <TD className="font-medium">{asg.title}</TD>
-                <TD>{asg.subject?.name}</TD>
-                <TD className="text-sm text-[var(--fg-muted)]">{asg.dueAt ? new Date(asg.dueAt).toLocaleString() : "—"}</TD>
+                <TD>{asg.subject?.name || "—"}</TD>
+                <TD className="text-sm text-[var(--fg-muted)]">
+                  {asg.dueAt ? new Date(asg.dueAt).toLocaleString() : "—"}
+                </TD>
                 <TD>{statusBadge(asg)}</TD>
                 <TD className="text-right">
                   <Link href={`/student/assignments/${asg.id}`}>
-                    <Button variant="secondary" className="h-8 px-3 text-xs"><Eye className="mr-1 h-3 w-3" /> View</Button>
+                    <Button variant="secondary" className="h-8 px-3 text-xs">
+                      <Eye className="mr-1 h-3 w-3" /> View
+                    </Button>
                   </Link>
                 </TD>
               </TR>

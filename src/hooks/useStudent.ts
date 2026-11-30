@@ -51,3 +51,19 @@ export function useStudentAttendance() {
     },
   });
 }
+
+
+
+export function useStudentClassmates(params: Record<string, any> = {}) {
+  return useQuery({
+    queryKey: ["student", "classmates", params],
+    queryFn: async () => {
+      const { data } = await api.get("/students/me/classmates", { params });
+      return data;
+    },
+    placeholderData: (prev) => prev,
+  });
+}
+
+
+

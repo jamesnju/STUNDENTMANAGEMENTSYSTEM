@@ -1,44 +1,50 @@
 "use client";
 
-import { useNotes } from "@/hooks/useContent";
-import { Table, THead, TR, TH, TD, TBody } from "@/components/ui/Table";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Loader2, FileText, Download, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { useNotes } from "@/hooks/useContent";
+import { Badge } from "@/components/ui/Badge";
+import { Loader2, FileText, Paperclip } from "lucide-react";
 
 export default function StudentNotesPage() {
   const { data, isLoading } = useNotes({ limit: 50 });
 
-  if (isLoading) return <div className="flex justify-center p-8"><Loader2 className="animate-spin text-[var(--brand)]" /></div>;
+  if (isLoading) {
+    return <div className="flex justify-center p-12"><Loader2 className="h-6 w-6 animate-spin text-[var(--brand)]" /></div>;
+  }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 p-6">
       <div>
-        <h1 className="text-2xl font-bold flex items-center gap-2">
+        <h1 className="flex items-center gap-2 text-2xl font-bold text-[var(--fg-base)]">
           <FileText className="h-6 w-6 text-[var(--brand)]" /> Class Notes
         </h1>
-        <p className="text-sm text-[var(--fg-muted)]">Study materials from your teachers.</p>
+        <p className="mt-1 text-sm text-[var(--fg-muted)]">Study materials shared by your teachers.</p>
       </div>
 
-      {data?.data?.length === 0 ? (
-        <div className="text-center p-12 border border-dashed border-[var(--border-color)] rounded-xl text-[var(--fg-muted)]">
-          No notes have been shared with your class yet.
+      {!data?.data?.length ? (
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-color)] p-16 text-center">
+          <FileText className="mb-3 h-10 w-10 text-[var(--fg-muted)]" />
+          <p className="font-medium text-[var(--fg-base)]">No notes available</p>
+          <p className="mt-1 text-sm text-[var(--fg-muted)]">Notes shared with your class will appear here.</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {data?.data?.map((note: any) => (
-            <Link key={note.id} href={`/student/notes/${note.id}`} className="block group">
-              <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-color)] rounded-xl group-hover:border-[var(--brand)] transition-colors shadow-sm h-full">
-                <div className="flex items-start justify-between mb-3">
+          {data.data.map((note: any) => (
+            <Link key={note.id} href={`/student/notes/${note.id}`} className="group block">
+              <div className="flex h-full flex-col rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-sm transition-all group-hover:border-[var(--brand)] group-hover:shadow-md">
+                <div className="mb-3 flex items-start justify-between">
                   <Badge variant="success">{note.subject?.name || "General"}</Badge>
                   <FileText className="h-5 w-5 text-[var(--fg-muted)]" />
                 </div>
-                <h3 className="font-bold text-[var(--fg-base)] mb-1">{note.title}</h3>
-                <p className="text-sm text-[var(--fg-muted)] line-clamp-2">{note.description || "No description."}</p>
-                <div className="mt-3 flex items-center justify-between text-xs text-[var(--fg-muted)]">
-                  <span>By {note.teacher?.firstName} {note.teacher?.lastName}</span>
-                  <span>{note.files?.length || 0} file(s)</span>
+                <h3 className="mb-1 font-bold text-[var(--fg-base)]">{note.title}</h3>
+                <p className="line-clamp-2 flex-1 text-sm text-[var(--fg-muted)]">
+                  {note.description || "No description."}
+                </p>
+                <div className="mt-3 flex items-center justify-between border-t border-[var(--border-color)] pt-3 text-xs text-[var(--fg-muted)]">
+                  <span>{note.teacher?.firstName} {note.teacher?.lastName}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <Paperclip className="h-3 w-3" /> {note.files?.length || 0}
+                  </span>
                 </div>
               </div>
             </Link>
