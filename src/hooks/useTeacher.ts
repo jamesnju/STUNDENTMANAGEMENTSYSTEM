@@ -31,3 +31,27 @@ export function useTeacherStudents(params: Record<string, any> = {}) {
     placeholderData: (prev) => prev,
   });
 }
+
+
+// Assuming you have an endpoint like this. If not, check the backend section below.
+export function useTeacherTimetable() {
+  return useQuery({
+    queryKey: ["teacher", "timetable"],
+    queryFn: async () => {
+      const { data } = await api.get("/teachers/me/timetable");
+      return data.data;
+    },
+  });
+}
+
+// If you don't have a specific endpoint and want to fetch all slots:
+export function useAllTimetableSlots() {
+  return useQuery({
+    queryKey: ["timetable", "all"],
+    queryFn: async () => {
+      // Assuming you have a generic timetable endpoint
+      const { data } = await api.get("/timetable/slots", { params: { limit: 500 } });
+      return data.data;
+    },
+  });
+}

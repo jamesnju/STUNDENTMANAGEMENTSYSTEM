@@ -64,6 +64,15 @@ export function useStudentClassmates(params: Record<string, any> = {}) {
     placeholderData: (prev) => prev,
   });
 }
+export function useMySubmissions() {
+  return useQuery({
+    queryKey: ["student", "submissions"],
+    queryFn: async () => {
+      const { data } = await api.get("/students/me/submissions");
+      return data.data;
+    },
+  });
+}
 
 
 
